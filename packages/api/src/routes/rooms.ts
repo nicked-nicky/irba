@@ -11,6 +11,6 @@ roomsRouter.get("/", async (_req, res) => {
 		const rooms = await getAllRooms();
 		res.json(rooms);
 	} catch (err) {
-		res.status(500).json({ error: "Failed to fetch rooms" });
+		res.status(500).json({ error: "Не удалось загрузить комнаты" });
 	}
 });

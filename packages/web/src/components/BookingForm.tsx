@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { apiFetch, ApiError } from "../lib/api";
 import type { Room, Occasion } from "@irba/shared";
+import { OCCASION_OPTIONS } from "@irba/shared";
 
 interface Props {
 	onBack: () => void;
@@ -8,30 +9,25 @@ interface Props {
 
 const OCCASION_STYLES: Record<
 	Occasion,
-	{ label: string; chip: string; dot: string }
+	{ chip: string; dot: string }
 > = {
 	applicant_interrogation: {
-		label: "Interrogation",
 		chip: "bg-interrogation text-white",
 		dot: "bg-white/80",
 	},
 	discussion: {
-		label: "Discussion",
 		chip: "bg-discussion text-white",
 		dot: "bg-white/80",
 	},
 	lection: {
-		label: "Lection",
 		chip: "bg-lection text-white",
 		dot: "bg-white/80",
 	},
 	briefing: {
-		label: "Briefing",
 		chip: "bg-briefing text-white",
 		dot: "bg-white/80",
 	},
 	other: {
-		label: "Other",
 		chip: "bg-other text-white",
 		dot: "bg-white/80",
 	},
@@ -85,15 +81,15 @@ export default function BookingForm({ onBack }: Props) {
 			Number.isNaN(start.getTime()) ||
 			Number.isNaN(end.getTime())
 		) {
-			setError("Please choose a start and end time.");
+			setError("Пожалуйста, выберите время начала и окончания.");
 			return;
 		}
 		if (start.getTime() < Date.now()) {
-			setError("Start time cannot be in the past.");
+			setError("Время начала не может быть в прошлом.");
 			return;
 		}
 		if (end.getTime() <= start.getTime()) {
-			setError("End time must be after the start time.");
+			setError("Время окончания должно быть позже времени начала.");
 			return;
 		}
 
@@ -121,7 +117,7 @@ export default function BookingForm({ onBack }: Props) {
 			setError(
 				err instanceof ApiError
 					? err.message
-					: "Failed to create booking"
+					: "Не удалось создать бронирование"
 			);
 		}
 	}, [roomId, occasion, description, startTime, endTime, onBack]);
@@ -132,7 +128,7 @@ export default function BookingForm({ onBack }: Props) {
 			tg.BackButton.show();
 			tg.BackButton.onClick(onBack);
 
-			tg.MainButton.setText("Confirm Booking");
+			tg.MainButton.setText("Подтвердить бронирование");
 			tg.MainButton.show();
 			tg.MainButton.onClick(handleSubmit);
 		}
@@ -144,13 +140,7 @@ export default function BookingForm({ onBack }: Props) {
 		};
 	}, [handleSubmit, onBack]);
 
-	const occasions: { value: Occasion; label: string }[] = [
-		{ value: "applicant_interrogation", label: "Interrogation" },
-		{ value: "discussion", label: "Discussion" },
-		{ value: "lection", label: "Lection" },
-		{ value: "briefing", label: "Briefing" },
-		{ value: "other", label: "Other" },
-	];
+	const occasions: { value: Occasion; label: string }[] = OCCASION_OPTIONS;
 
 	const selectedRoom = rooms.find((r) => r.id === roomId);
 
@@ -162,10 +152,10 @@ export default function BookingForm({ onBack }: Props) {
 			<header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur-xl">
 				<div className="px-4 py-4">
 					<h1 className="text-lg font-semibold tracking-tight text-foreground">
-						Book a Room
+						Бронирование комнаты
 					</h1>
 					<p className="mt-0.5 text-xs text-muted-foreground">
-						Reserve a slot for your next meeting
+						Зарезервируйте время для вашей встречи
 					</p>
 				</div>
 			</header>
@@ -192,7 +182,7 @@ export default function BookingForm({ onBack }: Props) {
 
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
-						Select Room
+						Выберите комнату
 					</label>
 					<div className="grid grid-cols-3 gap-2.5">
 						{rooms.map((r) => {
@@ -251,9 +241,9 @@ export default function BookingForm({ onBack }: Props) {
 								{selectedRoom.name}
 							</div>
 							<div className="text-xs text-muted-foreground">
-								Floor {selectedRoom.floor} · #{" "}
-								{selectedRoom.roomNumber} · Max{" "}
-								{selectedRoom.capacity} ppl
+								Этаж {selectedRoom.floor} · №{" "}
+								{selectedRoom.roomNumber} · До{" "}
+								{selectedRoom.capacity} чел.
 							</div>
 						</div>
 					</div>
@@ -261,7 +251,7 @@ export default function BookingForm({ onBack }: Props) {
 
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
-						Occasion
+						Повод
 					</label>
 					<div className="flex flex-wrap gap-2">
 						{occasions.map((o) => {
@@ -290,12 +280,12 @@ export default function BookingForm({ onBack }: Props) {
 
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
-						Time
+						Время
 					</label>
 					<div className="grid grid-cols-2 gap-3">
 						<div>
 							<span className="mb-1.5 block text-sm text-muted-foreground">
-								Start
+								Начало
 							</span>
 							<input
 								type="datetime-local"
@@ -307,7 +297,7 @@ export default function BookingForm({ onBack }: Props) {
 						</div>
 						<div>
 							<span className="mb-1.5 block text-sm text-muted-foreground">
-								End
+								Окончание
 							</span>
 							<input
 								type="datetime-local"
@@ -319,20 +309,21 @@ export default function BookingForm({ onBack }: Props) {
 						</div>
 					</div>
 					<p className="mt-1.5 text-xs text-muted-foreground">
-						Only future time slots can be booked.
+						Можно бронировать только будущие интервалы времени.
 					</p>
 				</div>
 
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
-						Notes <span className="text-muted-foreground">(optional)</span>
+						Заметки{" "}
+						<span className="text-muted-foreground">(необязательно)</span>
 					</label>
 					<textarea
 						value={description}
 						onChange={(e) => setDescription(e.target.value)}
 						className="w-full resize-none rounded-lg border border-input bg-card px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
 						rows={3}
-						placeholder="Any specific requirements or details..."
+						placeholder="Особые требования или детали..."
 					/>
 				</div>
 			</div>

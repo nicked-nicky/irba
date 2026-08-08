@@ -59,7 +59,7 @@ INSERT INTO
         picture_url
     )
 VALUES (
-        'Briefing Room Alpha',
+        'Брифинг-зал Альфа',
         1,
         '101',
         10,
@@ -67,7 +67,7 @@ VALUES (
         '/images/room1.jpg'
     ),
     (
-        'Discussion Room Beta',
+        'Переговорная Бета',
         1,
         '102',
         8,
@@ -75,7 +75,7 @@ VALUES (
         '/images/room2.jpg'
     ),
     (
-        'Interrogation Room 1',
+        'Комната допросов 1',
         2,
         '201',
         4,

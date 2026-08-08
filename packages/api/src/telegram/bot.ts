@@ -1,5 +1,6 @@
 import { tryLoadBotConfig } from "./config.js";
 import type { Booking, Room, User } from "@irba/shared";
+import { OCCASION_LABELS } from "@irba/shared";
 
 export async function sendBookingNotification(
 	booking: Booking,
@@ -18,13 +19,13 @@ export async function sendBookingNotification(
 	const endDate = new Date(booking.endTime);
 
 	const message = `
-🗓️ *New Room Booking*
+🗓️ *Новое бронирование комнаты*
 
-*Room:* ${room.name} (Floor ${room.floor}, #${room.roomNumber})
-*When:* ${startDate.toLocaleString()} - ${endDate.toLocaleTimeString()}
-*Who:* ${user.username ? `@${user.username}` : user.telegramId}
-*Occasion:* ${booking.occasion.replace(/_/g, " ")}
-${booking.description ? `*Notes:* ${booking.description}` : ""}
+*Комната:* ${room.name} (Этаж ${room.floor}, №${room.roomNumber})
+*Когда:* ${startDate.toLocaleString("ru-RU")} - ${endDate.toLocaleTimeString("ru-RU")}
+*Кто:* ${user.username ? `@${user.username}` : user.telegramId}
+*Повод:* ${OCCASION_LABELS[booking.occasion]}
+${booking.description ? `*Заметки:* ${booking.description}` : ""}
   `.trim();
 
 	const payload: Record<string, unknown> = {
@@ -38,7 +39,7 @@ ${booking.description ? `*Notes:* ${booking.description}` : ""}
 			inline_keyboard: [
 				[
 					{
-						text: "Open chat",
+						text: "Открыть чат",
 						url: `https://t.me/${config.botUsername}`,
 					},
 				],

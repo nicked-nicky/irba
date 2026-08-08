@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "../lib/api";
 import type { Booking, Occasion, Room } from "@irba/shared";
+import { OCCASION_LABELS } from "@irba/shared";
 
 interface Props {
 	onBook: () => void;
@@ -14,44 +15,39 @@ const BOOKING_WINDOW_DAYS = 90;
 
 const OCCASION_STYLES: Record<
 	Occasion,
-	{ label: string; chip: string; dot: string; bar: string }
+	{ chip: string; dot: string; bar: string }
 > = {
 	applicant_interrogation: {
-		label: "Interrogation",
 		chip: "bg-interrogation/10 text-interrogation",
 		dot: "bg-interrogation",
 		bar: "bg-interrogation",
 	},
 	discussion: {
-		label: "Discussion",
 		chip: "bg-discussion/10 text-discussion",
 		dot: "bg-discussion",
 		bar: "bg-discussion",
 	},
 	lection: {
-		label: "Lection",
 		chip: "bg-lection/10 text-lection",
 		dot: "bg-lection",
 		bar: "bg-lection",
 	},
 	briefing: {
-		label: "Briefing",
 		chip: "bg-briefing/10 text-briefing",
 		dot: "bg-briefing",
 		bar: "bg-briefing",
 	},
 	other: {
-		label: "Other",
 		chip: "bg-other/10 text-other",
 		dot: "bg-other",
 		bar: "bg-other",
 	},
 };
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
 const MONTHS = [
-	"Jan", "Feb", "Mar", "Apr", "May", "Jun",
-	"Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+	"янв", "фев", "мар", "апр", "май", "июн",
+	"июл", "авг", "сен", "окт", "ноя", "дек",
 ];
 
 function toDateKey(d: Date): string {
@@ -77,10 +73,10 @@ function formatDuration(start: string, end: string): string {
 	const mins = Math.round(
 		(new Date(end).getTime() - new Date(start).getTime()) / 60_000
 	);
-	if (mins < 60) return `${mins}m`;
+	if (mins < 60) return `${mins} мин`;
 	const h = Math.floor(mins / 60);
 	const m = mins % 60;
-	return m ? `${h}h ${m}m` : `${h}h`;
+	return m ? `${h} ч ${m} мин` : `${h} ч`;
 }
 
 export default function Timetable({ onBook }: Props) {
@@ -115,7 +111,7 @@ export default function Timetable({ onBook }: Props) {
 	useEffect(() => {
 		const tg = window.Telegram?.WebApp;
 		if (tg) {
-			tg.MainButton.setText("Book a Room");
+			tg.MainButton.setText("Забронировать комнату");
 			tg.MainButton.show();
 			tg.MainButton.onClick(onBook);
 		}
@@ -159,9 +155,9 @@ export default function Timetable({ onBook }: Props) {
 	);
 
 	const sections = [
-		{ key: "morning", label: "Morning", max: 12 },
-		{ key: "afternoon", label: "Afternoon", max: 18 },
-		{ key: "evening", label: "Evening", max: 24 },
+		{ key: "morning", label: "Утро", max: 12 },
+		{ key: "afternoon", label: "День", max: 18 },
+		{ key: "evening", label: "Вечер", max: 24 },
 	] as const;
 
 	const grouped = useMemo(() => {
@@ -203,15 +199,15 @@ export default function Timetable({ onBook }: Props) {
 				<div className="flex items-center justify-between gap-3 px-4 pt-4">
 					<div className="min-w-0">
 						<h1 className="text-lg font-semibold tracking-tight text-foreground">
-							Interrogation Rooms
+							Бронирование комнат
 						</h1>
 						<p className="mt-0.5 text-xs text-muted-foreground">
-							Book a room or check upcoming slots
+							Забронируйте комнату или посмотрите свободные слоты
 						</p>
 					</div>
 					{!loading && bookings.length > 0 && (
 						<span className="shrink-0 rounded-md bg-accent px-2.5 py-1 text-xs font-medium text-accent-foreground">
-							{bookings.length} upcoming
+							{bookings.length} запланировано
 						</span>
 					)}
 				</div>
@@ -219,7 +215,7 @@ export default function Timetable({ onBook }: Props) {
 				{!loading && bookedDates.length > 0 && (
 					<div className="px-4 pb-3 pt-3">
 						<div className="mb-1.5 px-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-							Dates with bookings
+							Даты с бронированиями
 						</div>
 						<div
 							ref={stripRef}
@@ -275,17 +271,16 @@ export default function Timetable({ onBook }: Props) {
 						</svg>
 					</div>
 					<h2 className="mt-5 text-base font-semibold text-foreground">
-						No upcoming bookings
+						Нет предстоящих бронирований
 					</h2>
 					<p className="mt-1.5 max-w-64 text-sm leading-relaxed text-muted-foreground">
-						Nothing is booked in the next{" "}
-						{BOOKING_WINDOW_DAYS} days. Grab a room before
-						someone else does.
+						На ближайшие {BOOKING_WINDOW_DAYS} дней ничего не
+						забронировано. Займите комнату, пока её не заняли другие.
 					</p>
 					<button
 						onClick={onBook}
 						className="mt-7 inline-flex h-10 items-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground shadow-sm transition active:scale-95">
-						Book a room
+						Забронировать комнату
 					</button>
 				</div>
 			) : (
@@ -340,7 +335,7 @@ function BookingCard({ booking }: { booking: BookingWithRoom }) {
 						<span
 							className={`inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 text-xs font-medium ${style.chip}`}>
 							<span className={`size-1.5 rounded-full ${style.dot}`} />
-							{style.label}
+							{OCCASION_LABELS[booking.occasion]}
 						</span>
 						<span className="shrink-0 text-xs text-muted-foreground">
 							{formatDuration(booking.startTime, booking.endTime)}
@@ -350,7 +345,7 @@ function BookingCard({ booking }: { booking: BookingWithRoom }) {
 						{booking.room.name}
 					</h3>
 					<p className="text-xs text-muted-foreground">
-						Floor {booking.room.floor} · Room{" "}
+						Этаж {booking.room.floor} · Комната{" "}
 						{booking.room.roomNumber}
 					</p>
 					{booking.user?.username && (

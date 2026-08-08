@@ -25,14 +25,17 @@ bookingsRouter.get("/", async (req, res) => {
 		) {
 			return res
 				.status(400)
-				.json({ error: "Missing or invalid start/end query params" });
+				.json({
+					error:
+						"Отсутствуют или некорректны параметры начала и конца периода",
+				});
 		}
 
 		const bookings = await getBookingsInRange(start, end);
 		res.json(bookings);
 	} catch (err) {
 		console.error("[bookings] fetch error:", err);
-		res.status(500).json({ error: "Failed to fetch bookings" });
+		res.status(500).json({ error: "Не удалось загрузить бронирования" });
 	}
 });
 
@@ -54,14 +57,14 @@ bookingsRouter.post("/", async (req, res) => {
 		if (err instanceof z.ZodError) {
 			return res
 				.status(400)
-				.json({ error: "Validation failed", details: err.issues });
+				.json({ error: "Ошибка валидации", details: err.issues });
 		}
 		if (err.code === "23P01") {
 			return res.status(409).json({
-				error: "Time slot overlaps with an existing booking.",
+				error: "Время пересекается с существующим бронированием.",
 			});
 		}
 		console.error("[bookings] creation error:", err);
-		res.status(500).json({ error: "Failed to create booking" });
+		res.status(500).json({ error: "Не удалось создать бронирование" });
 	}
 });

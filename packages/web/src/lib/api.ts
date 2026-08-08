@@ -26,8 +26,8 @@ export async function apiFetch<T>(
 	if (!res.ok) {
 		const errData = await res
 			.json()
-			.catch(() => ({ error: "Unknown error" }));
-		throw new ApiError(res.status, errData.error || "API request failed");
+			.catch(() => ({ error: "Неизвестная ошибка" }));
+		throw new ApiError(res.status, errData.error || "Ошибка запроса к API");
 	}
 
 	return res.json();

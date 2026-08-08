@@ -24,16 +24,16 @@ export async function requireAuth(
 ) {
 	const authHeader = req.headers.authorization;
 	if (!authHeader || !authHeader.startsWith("tma ")) {
-		return res.status(401).json({ error: "Missing Telegram session" });
+		return res.status(401).json({ error: "Отсутствует Telegram-сессия" });
 	}
 
 	const initData = authHeader.substring(4);
 	const config = tryLoadBotConfig();
-	if (!config) return res.status(500).json({ error: "Bot not configured" });
+	if (!config) return res.status(500).json({ error: "Бот не настроен" });
 
 	const parsed = parseAndValidateInitData(initData, config.botToken);
 	if (!parsed || !parsed.user) {
-		return res.status(401).json({ error: "Invalid Telegram session" });
+		return res.status(401).json({ error: "Недействительная Telegram-сессия" });
 	}
 
 	const tgUser = parsed.user;
@@ -54,6 +54,6 @@ export async function requireAuth(
 		next();
 	} catch (err) {
 		console.error("[auth] DB error:", err);
-		res.status(500).json({ error: "Authentication failed" });
+		res.status(500).json({ error: "Не удалось выполнить аутентификацию" });
 	}
 }

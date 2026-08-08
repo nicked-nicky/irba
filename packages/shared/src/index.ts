@@ -39,6 +39,18 @@ export const OccasionEnum = z.enum([
 
 export type Occasion = z.infer<typeof OccasionEnum>;
 
+export const OCCASION_LABELS: Record<Occasion, string> = {
+	applicant_interrogation: "Допрос",
+	discussion: "Обсуждение",
+	lection: "Лекция",
+	briefing: "Брифинг",
+	other: "Другое",
+};
+
+export const OCCASION_OPTIONS: { value: Occasion; label: string }[] = (
+	Object.keys(OCCASION_LABELS) as Occasion[]
+).map((value) => ({ value, label: OCCASION_LABELS[value] }));
+
 export const BookingSchema = z.object({
 	id: z.uuid(),
 	userId: z.uuid(),
@@ -64,11 +76,11 @@ export const CreateBookingSchema = z
 		endTime: z.string(),
 	})
 	.refine((data) => new Date(data.endTime) > new Date(data.startTime), {
-		message: "End time must be after start time",
+		message: "Время окончания должно быть позже времени начала",
 		path: ["endTime"],
 	})
 	.refine((data) => new Date(data.startTime).getTime() >= Date.now(), {
-		message: "Start time cannot be in the past",
+		message: "Время начала не может быть в прошлом",
 		path: ["startTime"],
 	});
 
