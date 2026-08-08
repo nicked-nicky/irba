@@ -361,6 +361,24 @@ function BookingCard({ booking }: { booking: BookingWithRoom }) {
 						Floor {booking.room.floor} · Room{" "}
 						{booking.room.roomNumber}
 					</p>
+					{booking.user?.username && (
+						<p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+							<svg
+								width="12"
+								height="12"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								strokeWidth="2"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+								className="shrink-0">
+								<circle cx="12" cy="8" r="4" />
+								<path d="M4 21c0-4 3.6-6 8-6s8 2 8 6" />
+							</svg>
+							<span className="truncate">{booking.user.username}</span>
+						</p>
+					)}
 					{booking.description && (
 						<p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
 							{booking.description}
