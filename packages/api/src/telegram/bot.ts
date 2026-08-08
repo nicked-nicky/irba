@@ -3,15 +3,13 @@
 import { tryLoadBotConfig } from "./config.js";
 import type { Booking, Room, User } from "@irba/shared";
 
-// ... existing sendMiniAppButton function ...
-
 export async function sendBookingNotification(
 	booking: Booking,
 	room: Room,
 	user: User
 ) {
 	const config = tryLoadBotConfig();
-	if (!config || !config.notificationChatId) {
+	if (!config || !config.groupChatId) {
 		console.warn("[telegram] Notification skipped: No config or chat ID");
 		return;
 	}
@@ -31,11 +29,24 @@ export async function sendBookingNotification(
 ${booking.description ? `*Notes:* ${booking.description}` : ""}
   `.trim();
 
-	const payload = {
-		chat_id: config.notificationChatId,
+	const payload: Record<string, unknown> = {
+		chat_id: config.groupChatId,
 		text: message,
 		parse_mode: "Markdown",
 	};
+
+	if (config.botUsername) {
+		payload.reply_markup = {
+			inline_keyboard: [
+				[
+					{
+						text: "Open chat",
+						url: `https://t.me/${config.botUsername}`,
+					},
+				],
+			],
+		};
+	}
 
 	try {
 		const response = await fetch(url, {

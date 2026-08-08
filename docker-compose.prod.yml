@@ -29,6 +29,8 @@ services:
       DB_PORT: 5432
       DB_USER: irba
       DB_NAME: irba
+      GROUP_CHAT_ID: ${GROUP_CHAT_ID:-}
+      BOT_USERNAME: ${BOT_USERNAME:-}
     secrets:
       - db_password
       - bot_token
