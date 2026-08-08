@@ -1,5 +1,3 @@
-/** @format */
-
 import express, {
 	type Express,
 	NextFunction,
@@ -56,8 +54,6 @@ export function createApp(): Express {
 	app.use("/api/bookings", bookingsRouter);
 	app.use("/api/auth", authRouter);
 
-	// In Docker, STATIC_DIR is /app/public.
-	// Locally, __dirname is packages/api/dist, so ../../public resolves to packages/public
 	const staticDir =
 		process.env.STATIC_DIR ?? path.join(__dirname, "../../public");
 

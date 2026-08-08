@@ -1,5 +1,3 @@
-/** @format */
-
 import crypto from "node:crypto";
 
 export interface TelegramUser {
@@ -27,25 +25,18 @@ export function parseAndValidateInitData(
 		const hash = params.get("hash");
 		if (!hash) return null;
 
-		// Optional: Check if auth_date is too old (e.g., > 24 hours)
-		// const authDate = Number(params.get("auth_date"));
-		// if (Date.now() / 1000 - authDate > 86400) return null;
-
 		params.delete("hash");
 
-		// 1. Sort alphabetically
 		const dataCheckString = Array.from(params.entries())
 			.sort(([a], [b]) => a.localeCompare(b))
 			.map(([k, v]) => `${k}=${v}`)
 			.join("\n");
 
-		// 2. Create secret key
 		const secretKey = crypto
 			.createHmac("sha256", "WebAppData")
 			.update(botToken)
 			.digest();
 
-		// 3. Calculate hash
 		const calculatedHash = crypto
 			.createHmac("sha256", secretKey)
 			.update(dataCheckString)

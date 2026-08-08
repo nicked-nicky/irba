@@ -1,5 +1,3 @@
-/** @format */
-
 import { tryLoadBotConfig } from "./config.js";
 import type { Booking, Room, User } from "@irba/shared";
 

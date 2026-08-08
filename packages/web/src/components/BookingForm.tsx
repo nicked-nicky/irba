@@ -1,5 +1,3 @@
-/** @format */
-
 import { useState, useEffect, useCallback } from "react";
 import { apiFetch, ApiError } from "../lib/api";
 import type { Room, Occasion } from "@irba/shared";
@@ -192,7 +190,6 @@ export default function BookingForm({ onBack }: Props) {
 					</div>
 				)}
 
-				{/* Room Selector */}
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
 						Select Room
@@ -240,7 +237,6 @@ export default function BookingForm({ onBack }: Props) {
 					</div>
 				</div>
 
-				{/* Selected Room Info */}
 				{selectedRoom && (
 					<div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 shadow-sm">
 						<div className="size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
@@ -263,7 +259,6 @@ export default function BookingForm({ onBack }: Props) {
 					</div>
 				)}
 
-				{/* Occasion */}
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
 						Occasion
@@ -293,7 +288,6 @@ export default function BookingForm({ onBack }: Props) {
 					</div>
 				</div>
 
-				{/* Time */}
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
 						Time
@@ -329,7 +323,6 @@ export default function BookingForm({ onBack }: Props) {
 					</p>
 				</div>
 
-				{/* Notes */}
 				<div>
 					<label className="mb-2 block text-sm font-medium text-foreground">
 						Notes <span className="text-muted-foreground">(optional)</span>

@@ -1,5 +1,3 @@
-/** @format */
-
 import { date, z } from "zod";
 
 export const UserSchema = z.object({

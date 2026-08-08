@@ -1,5 +1,3 @@
-/** @format */
-
 import pg from "pg";
 
 const { Pool } = pg;
@@ -10,7 +8,7 @@ function buildConnectionString(): string {
 	const host = process.env.DB_HOST ?? "localhost";
 	const port = Number(process.env.DB_PORT ?? 5432);
 	const user = process.env.DB_USER ?? "irba";
-	const password = process.env.DB_PASSWORD ?? "irba_dev_password"; // ✅ Matches dev compose
+	const password = process.env.DB_PASSWORD ?? "irba_dev_password";
 	const database = process.env.DB_NAME ?? "irba";
 
 	return `postgres://${user}:${password}@${host}:${port}/${database}`;
@@ -20,10 +18,9 @@ export const pool = new Pool({
 	connectionString: buildConnectionString(),
 	max: 10,
 	idleTimeoutMillis: 30_000,
-	connectionTimeoutMillis: 10_000, // ✅ Increased from 5s to 10s
+	connectionTimeoutMillis: 10_000,
 });
 
-// ✅ Resilient connection check with retry
 export async function waitForDb(
 	maxRetries = 10,
 	delayMs = 2000

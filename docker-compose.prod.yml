@@ -1,8 +1,6 @@
-# docker-compose.yml (production only)
 services:
   db:
     image: postgres:16-alpine
-    # ❌ No ports exposed
     environment:
       POSTGRES_USER: irba
       POSTGRES_DB: irba

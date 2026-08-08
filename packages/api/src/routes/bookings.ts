@@ -1,5 +1,3 @@
-/** @format */
-
 import { Router } from "express";
 import { z } from "zod";
 import { CreateBookingSchema } from "@irba/shared";
@@ -10,7 +8,6 @@ import { requireAuth } from "../middleware/auth.js";
 
 export const bookingsRouter: Router = Router();
 
-// 🔒 Protect all booking routes
 bookingsRouter.use(requireAuth);
 
 bookingsRouter.get("/", async (req, res) => {
@@ -43,7 +40,6 @@ bookingsRouter.post("/", async (req, res) => {
 	try {
 		const input = CreateBookingSchema.parse(req.body);
 
-		// ✅ Use authenticated user ID
 		const booking = await createBooking(req.user!.id, input);
 
 		const room = await getRoomById(input.roomId);

@@ -1,10 +1,6 @@
 #!/bin/sh
 set -e
 
-# Load secrets from mounted docker secrets when present.
-# Files at /run/secrets/<name> contain the raw value (no trailing newline issues
-# are handled below by stripping whitespace).
-
 load_secret() {
   local name="$1"
   local path="/run/secrets/$name"

@@ -1,16 +1,5 @@
-/** @format */
-
 @import "tailwindcss";
 
-/*
- * Design tokens — shadcn/ui vocabulary (background / foreground / card /
- * primary / secondary / muted / accent / border / ring / destructive...).
- *
- * All colors are wired straight to Telegram's injected theme params
- * (--tg-theme-*), so the app follows the Telegram client's color scheme
- * (light / dark) automatically. The :root fallbacks below only apply when
- * the app is opened outside Telegram (e.g. a local browser preview).
- */
 @theme inline {
 	--color-background: var(--tg-theme-secondary-bg-color);
 	--color-foreground: var(--tg-theme-text-color);
@@ -46,7 +35,6 @@
 	--radius-xl: calc(var(--radius) + 4px);
 }
 
-/* Fixed accent colors used to differentiate booking occasions. */
 @theme {
 	--radius: 0.625rem;
 
@@ -57,7 +45,6 @@
 	--color-other: #7c3aed;
 }
 
-/* Fallback theme for non-Telegram environments. */
 :root {
 	color-scheme: light dark;
 
@@ -104,7 +91,6 @@ body {
 	background: color-mix(in oklab, var(--tg-theme-button-color) 25%, transparent);
 }
 
-/* Hide horizontal scrollbars on the date strip. */
 @utility no-scrollbar {
 	-ms-overflow-style: none;
 	scrollbar-width: none;
@@ -114,7 +100,6 @@ body {
 	}
 }
 
-/* Native date/time pickers inherit the theme. */
 input[type="date"],
 input[type="datetime-local"] {
 	color-scheme: light dark;

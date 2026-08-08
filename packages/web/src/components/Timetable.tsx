@@ -1,5 +1,3 @@
-/** @format */
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import { apiFetch } from "../lib/api";
 import type { Booking, Occasion, Room } from "@irba/shared";
@@ -132,14 +130,11 @@ export default function Timetable({ onBook }: Props) {
 		[rooms]
 	);
 
-	// Only dates that actually contain bookings.
 	const bookedDates = useMemo(() => {
 		const keys = new Set(bookings.map((b) => toDateKey(new Date(b.startTime))));
 		return Array.from(keys).sort();
 	}, [bookings]);
 
-	// If the current selection has no bookings, jump to today or the next
-	// booked date.
 	useEffect(() => {
 		if (bookedDates.length === 0) return;
 		if (!bookedDates.includes(selectedDate)) {
@@ -204,7 +199,6 @@ export default function Timetable({ onBook }: Props) {
 
 	return (
 		<div className="min-h-screen pb-32">
-			{/* Sticky Header */}
 			<header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur-xl">
 				<div className="flex items-center justify-between gap-3 px-4 pt-4">
 					<div className="min-w-0">
@@ -222,7 +216,6 @@ export default function Timetable({ onBook }: Props) {
 					)}
 				</div>
 
-				{/* Only booked dates */}
 				{!loading && bookedDates.length > 0 && (
 					<div className="px-4 pb-3 pt-3">
 						<div className="mb-1.5 px-1 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
@@ -264,7 +257,6 @@ export default function Timetable({ onBook }: Props) {
 				)}
 			</header>
 
-			{/* Content */}
 			{loading ? (
 				<div className="space-y-3 p-4">
 					{[0, 1, 2].map((i) => (

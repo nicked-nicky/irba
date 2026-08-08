@@ -1,7 +1,5 @@
--- Enable extension required for mixing integer (=) and range (&&) operators in GiST indexes
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 
--- USERS & SESSIONS (Existing)
 CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
     telegram_id TEXT NOT NULL UNIQUE,
@@ -17,34 +15,30 @@ CREATE TABLE IF NOT EXISTS sessions (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- ROOMS (New)
 CREATE TABLE IF NOT EXISTS rooms (
     id SERIAL PRIMARY KEY,
-    name TEXT NOT NULL, -- e.g., "Interrogation Room A"
+    name TEXT NOT NULL,
     floor INTEGER NOT NULL,
-    room_number TEXT NOT NULL, -- e.g., "101"
+    room_number TEXT NOT NULL,
     capacity INTEGER NOT NULL CHECK (capacity > 0),
-    purpose TEXT NOT NULL, -- e.g., 'multi-purpose', '1v1', 'briefing'
-    picture_url TEXT, -- Link or filename
+    purpose TEXT NOT NULL,
+    picture_url TEXT,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- BOOKINGS (New)
 CREATE TABLE IF NOT EXISTS bookings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid (),
     user_id UUID NOT NULL REFERENCES users (id) ON DELETE CASCADE,
     room_id INTEGER NOT NULL REFERENCES rooms (id) ON DELETE CASCADE,
-    occasion TEXT NOT NULL,          -- 'applicant_interrogation', 'discussion', 'lection', 'briefing'
+    occasion TEXT NOT NULL,
     description TEXT,
     start_time TIMESTAMPTZ NOT NULL,
     end_time TIMESTAMPTZ NOT NULL,
     is_active BOOLEAN NOT NULL DEFAULT TRUE,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
 
--- Basic validation
 CONSTRAINT valid_time_range CHECK (end_time > start_time),
 
--- CRITICAL: Prevents overlapping active bookings for the same room
 CONSTRAINT no_time_overlap EXCLUDE USING gist (
         room_id WITH =,
         tstzrange(start_time, end_time, '[)') WITH &&

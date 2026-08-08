@@ -1,10 +1,7 @@
-/** @format */
-
 import { query } from "../db/index.js";
 import { tryLoadBotConfig } from "./config.js";
 
 export async function handleUpdate(update: any) {
-	// Bot was added to a group or chat migrated
 	if (
 		update.my_chat_member?.new_chat_member.status === "member" ||
 		update.my_chat_member?.new_chat_member.status === "administrator"
@@ -20,7 +17,6 @@ export async function handleUpdate(update: any) {
 		);
 	}
 
-	// Bot was removed from group
 	if (
 		update.my_chat_member?.new_chat_member.status === "left" ||
 		update.my_chat_member?.new_chat_member.status === "kicked"
@@ -31,11 +27,6 @@ export async function handleUpdate(update: any) {
 	}
 }
 
-/**
- * Call this once at startup to set up webhook or start polling.
- * For simplicity, we use getUpdates polling here.
- * In production, switch to webhooks.
- */
 export async function startTelegramPolling() {
 	const { botToken } = tryLoadBotConfig();
 	let offset = 0;

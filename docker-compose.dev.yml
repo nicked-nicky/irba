@@ -1,13 +1,12 @@
-# docker-compose.dev.yml
 services:
   db:
     image: postgres:16-alpine
     ports:
-      - "5432:5432" # ✅ Exposed for local dev
+      - "5432:5432"
     environment:
       POSTGRES_USER: irba
       POSTGRES_DB: irba
-      POSTGRES_PASSWORD: irba_dev_password # ✅ Plain text for dev only
+      POSTGRES_PASSWORD: irba_dev_password
     volumes:
       - pgdata_dev:/var/lib/postgresql/data
       - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
@@ -15,8 +14,8 @@ services:
       test: [ "CMD-SHELL", "pg_isready -U irba -d irba" ]
       interval: 2s
       timeout: 2s
-      retries: 30 # ✅ More retries = waits longer for init
-      start_period: 10s # ✅ Gives PG time to run init.sql before first check
+      retries: 30
+      start_period: 10s
     restart: unless-stopped
 
 volumes:

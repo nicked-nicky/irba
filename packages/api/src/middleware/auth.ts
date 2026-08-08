@@ -1,12 +1,9 @@
-/** @format */
-
 import type { Request, Response, NextFunction } from "express";
 import { parseAndValidateInitData } from "../telegram/auth.js";
 import { tryLoadBotConfig } from "../telegram/config.js";
 import { query } from "../db/index.js";
 import { User } from "@irba/shared";
 
-// Extend Express Request type to include our user
 declare global {
 	namespace Express {
 		interface Request {
@@ -45,7 +42,6 @@ export async function requireAuth(
 		tgUser.username || tgUser.first_name || `User_${tgUser.id}`;
 
 	try {
-		// Upsert user into our DB
 		const userRes = await query<User>(
 			`INSERT INTO users (telegram_id, username) 
        VALUES ($1, $2) 

@@ -1,5 +1,3 @@
-/** @format */
-
 import { query } from "./index.js";
 import type { Booking, CreateBookingInput } from "@irba/shared";
 

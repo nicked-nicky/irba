@@ -1,5 +1,3 @@
-/** @format */
-
 import { useCallback, useEffect, useState } from "react";
 import Timetable from "./components/Timetable";
 import BookingForm from "./components/BookingForm";
@@ -26,7 +24,6 @@ export default function App() {
 	const [user, setUser] = useState<User | null>(null);
 	const [error, setError] = useState<string>("");
 
-	// ✅ Stable callbacks for Telegram UI bindings
 	const handleBook = useCallback(() => setPage("book"), []);
 	const handleBack = useCallback(() => setPage("timetable"), []);
 
@@ -35,7 +32,6 @@ export default function App() {
 		if (tg) {
 			tg.ready();
 			tg.expand();
-			// Hide back button on the root screen
 			tg.BackButton.hide();
 		}
 
