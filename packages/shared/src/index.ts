@@ -1,0 +1,77 @@
+/** @format */
+
+import { date, z } from "zod";
+
+export const UserSchema = z.object({
+	id: z.uuid(),
+	telegramId: z.string(),
+	username: z.string().nullable(),
+	createdAt: z.string(),
+});
+
+export type User = z.infer<typeof UserSchema>;
+
+export const HealthSchema = z.object({
+	status: z.literal("ok"),
+	uptime: z.number(),
+	timestamp: z.string(),
+});
+
+export type Health = z.infer<typeof HealthSchema>;
+
+export const RoomSchema = z.object({
+	id: z.number(),
+	name: z.string(),
+	floor: z.number(),
+	roomNumber: z.string(),
+	capacity: z.number(),
+	purpose: z.string(),
+	pictureUrl: z.string().nullable(),
+});
+
+export type Room = z.infer<typeof RoomSchema>;
+
+export const OccasionEnum = z.enum([
+	"applicant_interrogation",
+	"discussion",
+	"lection",
+	"briefing",
+	"other",
+]);
+
+export type Occasion = z.infer<typeof OccasionEnum>;
+
+export const BookingSchema = z.object({
+	id: z.uuid(),
+	userId: z.uuid(),
+	roomId: z.number(),
+	occasion: OccasionEnum,
+	description: z.string().nullable(),
+	startTime: z.string(),
+	endTime: z.string(),
+	isActive: z.boolean(),
+	createdAt: z.string(),
+	room: RoomSchema.optional(),
+	user: UserSchema.optional(),
+});
+
+export type Booking = z.infer<typeof BookingSchema>;
+
+export const CreateBookingSchema = z
+	.object({
+		roomId: z.number().int().positive(),
+		occasion: OccasionEnum,
+		description: z.string().max(500).optional(),
+		startTime: z.string(),
+		endTime: z.string(),
+	})
+	.refine((data) => new Date(data.endTime) > new Date(data.startTime), {
+		message: "End time must be after start time",
+		path: ["endTime"],
+	})
+	.refine((data) => new Date(data.startTime).getTime() >= Date.now(), {
+		message: "Start time cannot be in the past",
+		path: ["startTime"],
+	});
+
+export type CreateBookingInput = z.infer<typeof CreateBookingSchema>;
