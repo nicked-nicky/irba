@@ -1,0 +1,121 @@
+/** @format */
+
+@import "tailwindcss";
+
+/*
+ * Design tokens — shadcn/ui vocabulary (background / foreground / card /
+ * primary / secondary / muted / accent / border / ring / destructive...).
+ *
+ * All colors are wired straight to Telegram's injected theme params
+ * (--tg-theme-*), so the app follows the Telegram client's color scheme
+ * (light / dark) automatically. The :root fallbacks below only apply when
+ * the app is opened outside Telegram (e.g. a local browser preview).
+ */
+@theme inline {
+	--color-background: var(--tg-theme-secondary-bg-color);
+	--color-foreground: var(--tg-theme-text-color);
+
+	--color-card: var(--tg-theme-bg-color);
+	--color-card-foreground: var(--tg-theme-text-color);
+
+	--color-popover: var(--tg-theme-bg-color);
+	--color-popover-foreground: var(--tg-theme-text-color);
+
+	--color-primary: var(--tg-theme-button-color);
+	--color-primary-foreground: var(--tg-theme-button-text-color);
+
+	--color-secondary: color-mix(in oklab, var(--tg-theme-text-color) 8%, transparent);
+	--color-secondary-foreground: var(--tg-theme-text-color);
+
+	--color-muted: color-mix(in oklab, var(--tg-theme-text-color) 8%, transparent);
+	--color-muted-foreground: var(--tg-theme-hint-color);
+
+	--color-accent: color-mix(in oklab, var(--tg-theme-button-color) 12%, transparent);
+	--color-accent-foreground: var(--tg-theme-button-color);
+
+	--color-destructive: var(--tg-theme-destructive-text-color);
+	--color-destructive-foreground: #ffffff;
+
+	--color-border: color-mix(in oklab, var(--tg-theme-text-color) 12%, transparent);
+	--color-input: color-mix(in oklab, var(--tg-theme-text-color) 16%, transparent);
+	--color-ring: var(--tg-theme-button-color);
+
+	--radius-sm: calc(var(--radius) - 4px);
+	--radius-md: calc(var(--radius) - 2px);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) + 4px);
+}
+
+/* Fixed accent colors used to differentiate booking occasions. */
+@theme {
+	--radius: 0.625rem;
+
+	--color-interrogation: #e11d48;
+	--color-discussion: #0284c7;
+	--color-lection: #059669;
+	--color-briefing: #d97706;
+	--color-other: #7c3aed;
+}
+
+/* Fallback theme for non-Telegram environments. */
+:root {
+	color-scheme: light dark;
+
+	--tg-theme-bg-color: #ffffff;
+	--tg-theme-secondary-bg-color: #f4f4f5;
+	--tg-theme-text-color: #09090b;
+	--tg-theme-hint-color: #71717a;
+	--tg-theme-link-color: #2563eb;
+	--tg-theme-button-color: #2563eb;
+	--tg-theme-button-text-color: #ffffff;
+	--tg-theme-destructive-text-color: #dc2626;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--tg-theme-bg-color: #1c1c1e;
+		--tg-theme-secondary-bg-color: #101012;
+		--tg-theme-text-color: #f4f4f5;
+		--tg-theme-hint-color: #a1a1aa;
+		--tg-theme-link-color: #60a5fa;
+		--tg-theme-button-color: #3b82f6;
+		--tg-theme-button-text-color: #ffffff;
+		--tg-theme-destructive-text-color: #f87171;
+	}
+}
+
+html {
+	-webkit-tap-highlight-color: transparent;
+}
+
+body {
+	background-color: var(--tg-theme-secondary-bg-color);
+	color: var(--tg-theme-text-color);
+	font-family:
+		system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"Helvetica Neue", Arial, sans-serif;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	overscroll-behavior-y: none;
+}
+
+::selection {
+	background: color-mix(in oklab, var(--tg-theme-button-color) 25%, transparent);
+}
+
+/* Hide horizontal scrollbars on the date strip. */
+@utility no-scrollbar {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
+
+/* Native date/time pickers inherit the theme. */
+input[type="date"],
+input[type="datetime-local"] {
+	color-scheme: light dark;
+}
