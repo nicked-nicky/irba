@@ -23,6 +23,8 @@ const __dirname = path.dirname(__filename);
 export function createApp(): Express {
 	const app = express();
 
+	app.set("trust proxy", Number(process.env.TRUST_PROXY ?? 1));
+
 	app.use(helmet({ contentSecurityPolicy: false }));
 
 	app.use(

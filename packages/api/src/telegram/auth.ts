@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 
+const MAX_AUTH_AGE_MS = 24 * 60 * 60 * 1000;
+
 export interface TelegramUser {
 	id: number;
 	first_name: string;
@@ -44,6 +46,15 @@ export function parseAndValidateInitData(
 
 		if (calculatedHash !== hash) {
 			console.warn("[auth] Invalid initData signature");
+			return null;
+		}
+
+		const authDateMs = Number(params.get("auth_date")) * 1000;
+		if (
+			!Number.isFinite(authDateMs) ||
+			Date.now() - authDateMs > MAX_AUTH_AGE_MS
+		) {
+			console.warn("[auth] initData expired or missing auth_date");
 			return null;
 		}
 

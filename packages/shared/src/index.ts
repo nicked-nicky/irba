@@ -67,6 +67,9 @@ export const BookingSchema = z.object({
 
 export type Booking = z.infer<typeof BookingSchema>;
 
+export const MAX_BOOKING_DURATION_MS = 24 * 60 * 60 * 1000;
+export const MAX_BOOKING_AHEAD_MS = 365 * 24 * 60 * 60 * 1000;
+
 export const CreateBookingSchema = z
 	.object({
 		roomId: z.number().int().positive(),
@@ -82,6 +85,24 @@ export const CreateBookingSchema = z
 	.refine((data) => new Date(data.startTime).getTime() >= Date.now(), {
 		message: "Время начала не может быть в прошлом",
 		path: ["startTime"],
-	});
+	})
+	.refine(
+		(data) =>
+			new Date(data.endTime).getTime() - new Date(data.startTime).getTime() <=
+			MAX_BOOKING_DURATION_MS,
+		{
+			message: "Максимальная длительность бронирования — 24 часа",
+			path: ["endTime"],
+		}
+	)
+	.refine(
+		(data) =>
+			new Date(data.startTime).getTime() - Date.now() <=
+			MAX_BOOKING_AHEAD_MS,
+		{
+			message: "Время начала не может быть более чем через год",
+			path: ["startTime"],
+		}
+	);
 
 export type CreateBookingInput = z.infer<typeof CreateBookingSchema>;
